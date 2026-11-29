@@ -1,0 +1,220 @@
+function hataGoster(metin) {
+    const kutu = document.querySelector("#mesaj");
+    kutu.textContent = metin;
+    kutu.classList.remove("basari");
+    kutu.classList.add("hata");
+}
+
+function basariGoster(metin) {
+    const kutu = document.querySelector("#mesaj");
+    kutu.textContent = metin;
+    kutu.classList.remove("hata");
+    kutu.classList.add("basari");
+}
+
+function mesajiTemizle() {
+    const kutu = document.querySelector("#mesaj");
+    kutu.textContent = "";
+    kutu.classList.remove("hata");
+    kutu.classList.remove("basari");
+}
+
+function doluMu(alan, metin) {
+    if (alan.value.trim() === "") {
+        hataGoster(metin);
+        return false;
+    }
+    return true;
+}
+
+function ilanNoGecerliMi(alan) {
+    const sayi = Number(alan.value);
+    if (sayi < 1 || sayi % 1 !== 0) {
+        hataGoster("Lütfen geçerli bir ilan no girin (1, 2, 3 gibi).");
+        return false;
+    }
+    return true;
+}
+
+function kodGecerliMi(alan) {
+    const kod = alan.value;
+    let gecerli = true;
+
+    if (kod.length !== 4) {
+        gecerli = false;
+    }
+
+    for (let i = 0; i < kod.length; i++) {
+        if (kod[i] < "0" || kod[i] > "9") {
+            gecerli = false;
+        }
+    }
+
+    if (gecerli === false) {
+        hataGoster("Kaldırma kodu tam 4 haneli bir sayı olmalıdır (örn. 1234).");
+        return false;
+    }
+    return true;
+}
+
+function kodlarAyniMi(kod, kodTekrar) {
+    if (kod.value !== kodTekrar.value) {
+        hataGoster("Girdiğiniz iki kod aynı değil, lütfen tekrar kontrol edin.");
+        return false;
+    }
+    return true;
+}
+
+
+// ---------- 1) Kayıp ilanı ver (kayip_ilan_ver.html) ----------
+const kayipIlanFormu = document.querySelector("#kayipIlanFormu");
+
+if (kayipIlanFormu !== null) {
+    kayipIlanFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();   // sayfanın yenilenmesini engeller
+        mesajiTemizle();
+
+        const kampus = document.querySelector("#kampus");
+        const esyaAdi = document.querySelector("#esyaAdi");
+        const yer = document.querySelector("#yer");
+        const tarih = document.querySelector("#tarih");
+        const aciklama = document.querySelector("#aciklama");
+        const kod = document.querySelector("#kod");
+        const kodTekrar = document.querySelector("#kodTekrar");
+
+        if (doluMu(kampus, "Lütfen kampüsü seçin.") === false) { return; }
+        if (doluMu(esyaAdi, "Lütfen eşya adını yazın.") === false) { return; }
+        if (doluMu(yer, "Lütfen eşyayı kaybettiğiniz yeri yazın.") === false) { return; }
+        if (doluMu(tarih, "Lütfen kaybedilme tarihini seçin.") === false) { return; }
+        if (kodGecerliMi(kod) === false) { return; }
+        if (kodlarAyniMi(kod, kodTekrar) === false) { return; }
+
+        try {
+            const ilan = kayipIlaniKaydet({
+                kampus: kampus.value,
+                esyaAdi: esyaAdi.value.trim(),
+                yer: yer.value.trim(),
+                tarih: tarih.value,
+                aciklama: aciklama.value.trim(),
+                kod: kod.value
+            });
+
+            basariGoster("İlanınız kaydedildi. İlan numaranız: " + ilan.no +
+                ". Kaldırma kodunuzu not almayı unutmayın.");
+            kayipIlanFormu.reset();
+        } catch (hata) {
+            hataGoster("İlan kaydedilemedi. Tarayıcınızın veri saklamaya izin verdiğinden emin olun.");
+        }
+    });
+}
+
+
+// ---------- 2) Kayıp ilanına yanıt ver (kayip_yanit_ver.html) ----------
+const yanitFormu = document.querySelector("#yanitFormu");
+
+if (yanitFormu !== null) {
+    yanitFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+        mesajiTemizle();
+
+        const kampus = document.querySelector("#kampus");
+        const ilanNo = document.querySelector("#ilanNo");
+        const teslimYeri = document.querySelector("#teslimYeri");
+
+        if (doluMu(kampus, "Lütfen kampüsü seçin.") === false) { return; }
+        if (ilanNoGecerliMi(ilanNo) === false) { return; }
+        if (doluMu(teslimYeri, "Lütfen eşyayı nereye teslim ettiğinizi yazın.") === false) { return; }
+
+        basariGoster("Form doğru dolduruldu. Yanıtın kaydedilmesi 6. haftada eklenecek.");
+    });
+}
+
+
+// ---------- 3) Kayıp ilanını kaldır (kayip_ilan_kaldir.html) ----------
+const kayipKaldirFormu = document.querySelector("#kayipKaldirFormu");
+
+if (kayipKaldirFormu !== null) {
+    kayipKaldirFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+        mesajiTemizle();
+
+        const kampus = document.querySelector("#kampus");
+        const ilanNo = document.querySelector("#ilanNo");
+        const kod = document.querySelector("#kod");
+
+        if (doluMu(kampus, "Lütfen kampüsü seçin.") === false) { return; }
+        if (ilanNoGecerliMi(ilanNo) === false) { return; }
+        if (kodGecerliMi(kod) === false) { return; }
+
+        basariGoster("Form doğru dolduruldu. İlanın kaldırılması 8. haftada eklenecek.");
+    });
+}
+
+
+// ---------- 4) Bulunan eşya bildir (bulunan_esya_bildir.html) ----------
+const bulunanEsyaFormu = document.querySelector("#bulunanEsyaFormu");
+
+if (bulunanEsyaFormu !== null) {
+    bulunanEsyaFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+        mesajiTemizle();
+
+        const kampus = document.querySelector("#kampus");
+        const esyaAdi = document.querySelector("#esyaAdi");
+        const yer = document.querySelector("#yer");
+        const tarih = document.querySelector("#tarih");
+        const kod = document.querySelector("#kod");
+        const kodTekrar = document.querySelector("#kodTekrar");
+
+        if (doluMu(kampus, "Lütfen kampüsü seçin.") === false) { return; }
+        if (doluMu(esyaAdi, "Lütfen eşya adını yazın.") === false) { return; }
+        if (doluMu(yer, "Lütfen eşyayı bulduğunuz yeri yazın.") === false) { return; }
+        if (doluMu(tarih, "Lütfen bulunma tarihini seçin.") === false) { return; }
+        if (kodGecerliMi(kod) === false) { return; }
+        if (kodlarAyniMi(kod, kodTekrar) === false) { return; }
+
+        basariGoster("Form doğru dolduruldu. Eşyanın kaydedilmesi 6. haftada eklenecek.");
+    });
+}
+
+
+// ---------- 5) Eşyam bu, teslim aldım (bulunan_teslim_aldim.html) ----------
+const teslimAldimFormu = document.querySelector("#teslimAldimFormu");
+
+if (teslimAldimFormu !== null) {
+    teslimAldimFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+        mesajiTemizle();
+
+        const kampus = document.querySelector("#kampus");
+        const ilanNo = document.querySelector("#ilanNo");
+        const teslimAlinanYer = document.querySelector("#teslimAlinanYer");
+
+        if (doluMu(kampus, "Lütfen kampüsü seçin.") === false) { return; }
+        if (ilanNoGecerliMi(ilanNo) === false) { return; }
+        if (doluMu(teslimAlinanYer, "Lütfen eşyayı nereden teslim aldığınızı yazın.") === false) { return; }
+
+        basariGoster("Form doğru dolduruldu. Bildirimin kaydedilmesi 7. haftada eklenecek.");
+    });
+}
+
+
+// ---------- 6) Bulunan eşya ilanını kaldır (bulunan_ilan_kaldir.html) ----------
+const bulunanKaldirFormu = document.querySelector("#bulunanKaldirFormu");
+
+if (bulunanKaldirFormu !== null) {
+    bulunanKaldirFormu.addEventListener("submit", function (olay) {
+        olay.preventDefault();
+        mesajiTemizle();
+
+        const kampus = document.querySelector("#kampus");
+        const ilanNo = document.querySelector("#ilanNo");
+        const kod = document.querySelector("#kod");
+
+        if (doluMu(kampus, "Lütfen kampüsü seçin.") === false) { return; }
+        if (ilanNoGecerliMi(ilanNo) === false) { return; }
+        if (kodGecerliMi(kod) === false) { return; }
+
+        basariGoster("Form doğru dolduruldu. İlanın kaldırılması 8. haftada eklenecek.");
+    });
+}
