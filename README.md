@@ -14,7 +14,7 @@ Tanıtım Videoları
 - Hafta 4: https://drive.google.com/file/d/1wIfUV_S2hcNusCoVVsNP1h3to2JK8VDp/view?usp=sharing
     - Kayıp ilanları localStorage'a kaydedildi. Her kampüs için ayrı olarak tutulan sayacın ilan numarasını belirlemesi yapıldı.
 - Hafta 5: https://drive.google.com/file/d/1BlywZ6nIIHdSPALoQDQfjNje3T2s1Y7j/view?usp=sharing
-    - 4. hafta localStorage'a kaydedilen kayıp ilanları kayıp ilanı sayfasına tablo halinde yazdırıldı.
+    - Dördüncü hafta localStorage'a kaydedilen kayıp ilanları kayıp ilanı sayfasına tablo halinde yazdırıldı.
 Kullanım
 `index.html` dosyasını VS Code ve Live Server ile veya tarayıcıdan açın.
 
