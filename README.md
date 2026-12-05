@@ -7,14 +7,23 @@ Tanıtım Videoları
 - Tüm Haftalar: https://drive.google.com/drive/folders/1m94_Y4WGHNaUhyCy33l24rb8ObsgR7D0?usp=sharing
 - Hafta 1: https://drive.google.com/file/d/1-37lZi__0Rr2jjUctf4LzMUXLRDE6lVg/view?usp=drive_link
     - İndex sayfası yazıldı. 7 farklı kampüs için HTML ve CSS dosyaları oluşturuldu. birbirleri arasında geçişler yapıldı.
+    
 - Hafta 2: https://drive.google.com/file/d/1404qCclpy1N53ZwhsOHxiTtZQVrT-sjB/view?usp=sharing
     - Kayıp ve bulunan (sahipsiz) eşyalar için ilan verme, yanıt verme, teslim alma ve ilan kaldırma maksatlı HTML dosyaları oluşturuldu.
+    
 - Hafta 3: https://drive.google.com/file/d/1Pc7p6-kv4Z0nJPGnhDV84nB7EhFIb81_/view?usp=sharing
     - JavaScript'e başlandı. Kayıp ilanı verilirken gerekli bilgilerin geçerli olup olmadığının kontrolleri sağlandı (örn: şifre 4 haneli mi ve aynı mı?)
+    
 - Hafta 4: https://drive.google.com/file/d/1wIfUV_S2hcNusCoVVsNP1h3to2JK8VDp/view?usp=sharing
     - Kayıp ilanları localStorage'a kaydedildi. Her kampüs için ayrı olarak tutulan sayacın ilan numarasını belirlemesi yapıldı.
+    
 - Hafta 5: https://drive.google.com/file/d/1BlywZ6nIIHdSPALoQDQfjNje3T2s1Y7j/view?usp=sharing
     - Dördüncü hafta localStorage'a kaydedilen kayıp ilanları kayıp ilanı sayfasına tablo halinde yazdırıldı.
+    
+- Hafta 6: https://drive.google.com/file/d/1aslfUAU0G5Yi75jo8LChXEE6XbUvsRn0/view?usp=sharing
+    - Dört ve beşinci hafta kayıp ilanları için yapılan gelişmeler bulunan (sahipsiz) eşyalar için uyarlandı. Kayıp ilanı verilmiş bulunan eşyalar için yanıt verme formu depolanmaya ve ekrana yazdırılmaya başlandı.
+
+      
 Kullanım
 `index.html` dosyasını VS Code ve Live Server ile veya tarayıcıdan açın.
 
