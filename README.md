@@ -23,6 +23,9 @@ Tanıtım Videoları
 - Hafta 6: https://drive.google.com/file/d/1aslfUAU0G5Yi75jo8LChXEE6XbUvsRn0/view?usp=sharing
     - Dört ve beşinci hafta kayıp ilanları için yapılan gelişmeler bulunan (sahipsiz) eşyalar için uyarlandı. Kayıp ilanı verilmiş bulunan eşyalar için yanıt verme formu depolanmaya ve ekrana yazdırılmaya başlandı.
 
+- Hafta 7: https://drive.google.com/file/d/1PMg2FyjEPZDzD79LBQNxrBoKtQk-ainU/view?usp=sharing
+    - Teslim aldım bildiriminin işlenmesi verilerin kaydedilmesi bu verilerin durumunun teslim alındı / bekliyor olarak tutulması ve aynı eşyanın birden fazla teslim ilanının yayınlanamaması üzerine gerekli JavaScript kodları yazıldı. Teslim aldım ilanları listeli biçimde yazdırılıyor.
+
       
 Kullanım
 `index.html` dosyasını VS Code ve Live Server ile veya tarayıcıdan açın.
