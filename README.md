@@ -25,6 +25,9 @@ Tanıtım Videoları
 
 - Hafta 7: https://drive.google.com/file/d/1PMg2FyjEPZDzD79LBQNxrBoKtQk-ainU/view?usp=sharing
     - Teslim aldım bildiriminin işlenmesi verilerin kaydedilmesi bu verilerin durumunun teslim alındı / bekliyor olarak tutulması ve aynı eşyanın birden fazla teslim ilanının yayınlanamaması üzerine gerekli JavaScript kodları yazıldı. Teslim aldım ilanları listeli biçimde yazdırılıyor.
+ 
+- Hafta 8: 
+    - Bulunan / kaybedilen eşyaların ilanı için kod doğrulaması ile ilan kaldırma işlemi gerçekleştiriliyor. Her kampüs sayfası için arama filtresi getirildi arama yapıldığında ekranda sadece aranan ifadenin geçtiği satırları görüyoruz ve işlem yapabiliyoruz. Kaldırılan ilan ile birlikte o ilanı işaret eden yanıt da sayfadan kaldırılmaktadır.
 
       
 Kullanım
