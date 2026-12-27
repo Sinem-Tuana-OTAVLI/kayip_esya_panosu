@@ -29,7 +29,7 @@ Tanıtım Videoları
 - Hafta 8: https://drive.google.com/file/d/13V9SXlTAnMDSvi-iZEEEpvt3G4pCulMO/view?usp=sharing
     - Bulunan / kaybedilen eşyaların ilanı için kod doğrulaması ile ilan kaldırma işlemi gerçekleştiriliyor. Her kampüs sayfası için arama filtresi getirildi arama yapıldığında ekranda sadece aranan ifadenin geçtiği satırları görüyoruz ve işlem yapabiliyoruz. Kaldırılan ilan ile birlikte o ilanı işaret eden yanıt da sayfadan kaldırılmaktadır.
 
-- Hafta 9:
+- Hafta 9: https://drive.google.com/file/d/1Y5olXouLEoTqnSPB73uLUV5mpYCirX0g/view?usp=sharing
   - Test ve hata düzeltme çalışmaları yapıldı. Teslim alınan eşyalar tabloda "Teslim alındı" olarak gösterilmeye başlandı ve bu ilanlardan "Teslim Aldım" butonu kaldırıldı. Bulunan eşyalar tablosuna "Açıklama" sütunu eklendi, "Bende" seçeneğinde açıklama yazmak zorunlu hale getirildi. Üst menü sayfa kaydırılırken sabit kalacak şekilde düzenlendi, form ve yanıt sayfalarına "Panoya geri dön" bağlantısı eklendi. Mobil görünüm iyileştirildi, kod alanlarında sayı klavyesi ve 4 karakter sınırı sağlandı.
 
       
